@@ -1,5 +1,5 @@
 // ارفع رقم الإصدار مع كل نشر. البيانات في IndexedDB ولا يمسها التحديث.
-const V = 'munjiz-v3.0.0';
+const V = 'munjiz-v3.1.0';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('munjiz-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
